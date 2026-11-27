@@ -19,8 +19,6 @@ const BS = id => `https://bookshop.org/book/${id}`;
 const LG = p => `https://www.lego.com/cdn/cs/set/assets/${p}`;
 const NG = p => SH(`1/0034/1065/7398/files/${p}`);
 
-// He read the page and picked three when told he could have only three; two of them are still on it.
-const TOP = ['whistle','sword'];
 // The cards he marked as ones he particularly wants.
 const FAV = ['whistle','melodica','fuse','bookbinding','fellowship','lockpick','earthsea','handybook',
   'molinillo','redwall','dungeon','footbag','sword','bow','baking-class'];

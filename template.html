@@ -48,21 +48,6 @@ h1 .tapeband{background:linear-gradient(transparent 58%,var(--tape) 58% 92%,tran
 .pill{font:500 13px "IBM Plex Mono",monospace;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;text-decoration:none}
 .pill:hover{background:var(--ink);color:var(--paper)}
 
-/* top picks + boxes */
-.anchor{margin:28px 0 8px;background:var(--card);border:1.5px solid var(--ink);padding:18px 18px 16px}
-.anchor h3{margin:0 0 4px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.anchor p{margin:0 0 12px;max-width:820px}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.three a{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-decoration:none;border:1px solid var(--hair);background:#fff;padding:8px}
-.three a:hover{border-color:var(--ink)}
-.three img{width:72px;height:72px;object-fit:contain;background:#fff}
-.three b{display:block;line-height:1.2}
-.three span{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0 0}
-.box{background:var(--card);border:1.5px solid var(--hair);padding:14px 16px}
-.box h3{margin:0 0 6px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.box p{margin:0;font-size:15px}
-.legend{font-size:14px;color:var(--muted);margin:16px 0 0;max-width:900px}
 
 /* price filter */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
@@ -163,16 +148,6 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
     <h1 id="h1"></h1>
     <p class="sub" id="sub"></p>
     <nav class="pills" id="pills"></nav>
-    <div class="anchor">
-      <h3 id="picksH"></h3>
-      <p id="picksWhy"></p>
-      <div class="three" id="three"></div>
-    </div>
-    <div class="boxes">
-      <div class="box"><h3 id="box1h"></h3><p id="box1"></p></div>
-      <div class="box"><h3 id="box2h"></h3><p id="box2"></p></div>
-    </div>
-    <p class="legend" id="legend"></p>
     <p class="favline" id="favLine"></p>
     <div class="filters" id="filters" role="group" aria-label="Filter the cards"><span class="lab">Show</span></div>
   </div>
@@ -257,11 +232,6 @@ function render(){
   $('#kickerTail').textContent = COPY.kicker_tail;
   $('#h1').innerHTML = `<span class="tapeband">${esc(COPY.h1)}</span>`;
   $('#sub').textContent = COPY.sub;
-  $('#picksH').textContent = COPY.picks_h;
-  $('#picksWhy').textContent = COPY.picks_why;
-  $('#box1h').textContent = COPY.box1h; $('#box1').textContent = COPY.box1;
-  $('#box2h').textContent = COPY.box2h; $('#box2').textContent = COPY.box2;
-  $('#legend').textContent = COPY.legend;
   $('#favLine').textContent = COPY.fav_line||'';
   $('#footer').textContent = COPY.footer;
 
@@ -284,9 +254,6 @@ function render(){
     + `<a class="pill" href="#cut">${esc(S.cut?.title)} · ${CUT.length}</a>`;
 
   const by = id => ITEMS.find(i=>i.id===id);
-  $('#three').innerHTML = TOP.map(by).filter(Boolean).map(it=>`<a href="#card-${it.id}" data-jump="${it.id}">
-      ${it.imgs?.length?`<img src="${disp(it.imgs[0],160)}" alt="">`:'<span></span>'}
-      <div><b>${esc(it.short||it.name)}</b><span>${it.priceLabel?esc(it.priceLabel):money(it.price)}</span></div></a>`).join('');
 
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l,f])=>{
     const n = ITEMS.filter(i=>k==='all'||(i.price!=null&&f(i.price))).length;

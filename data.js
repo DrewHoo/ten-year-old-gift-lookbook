@@ -2,6 +2,8 @@
 // The brief: a ten-year-old who plays the flute and likes old fantasy, paper folding, small synths,
 // soccer, baking, foam darts, being warm and being in the woods. Under $75 each. Blades and fire are in
 // (a grown-up nearby); soldering and video games are out. The ideas take his interests as categories, not as a list.
+// Second pass, same day: a pie iron, a kitchen scale and a banneton came off because the house already has them;
+// the bread lame that rode along with the banneton got its own card.
 // Amazon was not checked: its pages bar AI agents, so nothing here comes from it.
 const SH = p => `https://cdn.shopify.com/s/files/${p}`;
 const WM = p => `https://i5.walmartimages.com/${p}`;
@@ -239,18 +241,12 @@ const ITEMS = [
   url:'https://www.walmart.com/ip/40039119', via:'Walmart', price:14.99,
   specs:['Set it right on a leaf or a log','Arrives by Nov 29'], flags:[], rating:'',
   imgs:[WM('seo/Carson-MicroBrite-Plus-60x-120x-LED-Lighted-Pocket-Microscope-Portable-Handheld-Microscope-Adults-Mini-Microscope-Student-Science-Lab-STEM-Educationa_2b0cc8c0-8dd6-44f0-814b-67187a5b9483.5a542b890220c3a0b8bfb99251c89e5a.jpeg')]},
- {id:'pieiron', sec:'woods', rank:7, brand:'Rome Industries', name:'Square Pie Iron, Cast Iron', short:'Campfire pie iron',
-  variant:'Cast iron · long steel rods · wooden handles',
-  url:'https://www.walmart.com/ip/21970450', via:'Walmart', price:29.49,
-  sup:'Needs a fire and a grown-up',
-  specs:['Two slices of bread and a filling','Arrives by Dec 2'], flags:[], rating:'',
-  imgs:[WM('seo/Rome-Industries-Square-Pie-Iron-Cast-Iron_73beb20c-4e0f-468a-808b-2497539d1919.68521ed312c1bab53e6659cb7e423029.jpeg'), WM('asr/58e14a2e-8f78-4294-9555-94935a1c4129.a4ae29f6d16247c7019d07d13e543c00.jpeg')]},
- {id:'kuksa', sec:'woods', rank:8, brand:'Überleben', name:'Dursten Lore 12 oz Kuksa', short:'Wooden kuksa cup',
+ {id:'kuksa', sec:'woods', rank:7, brand:'Überleben', name:'Dursten Lore 12 oz Kuksa', short:'Wooden kuksa cup',
   variant:'Carved hardwood cup with a lanyard',
   url:'https://www.northriveroutdoors.com/products/uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-1', via:'North River Outdoors', price:32,
   specs:['12 oz','Hand wash only'], flags:['Hardwood, not the Lapland birch original (that one was sold out)'], rating:'',
   imgs:[SH('1/1641/2457/files/uberleben-uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-41987359244500.jpg'), SH('1/1641/2457/files/uberleben-uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-41987359768788.jpg')]},
- {id:'compass', sec:'woods', rank:9, brand:'Suunto', name:'A-10 NH Compass', short:'Suunto A-10 compass',
+ {id:'compass', sec:'woods', rank:8, brand:'Suunto', name:'A-10 NH Compass', short:'Suunto A-10 compass',
   variant:'Baseplate compass for map work',
   url:'https://www.rei.com/product/890929/suunto-a-10-nh-compass', via:'REI', price:28,
   specs:['The standard beginner’s orienteering compass','Pairs with the free courses under “To do”'], flags:[], rating:'',
@@ -296,24 +292,18 @@ const ITEMS = [
   url:'https://fantes.com/house-on-the-hill-buck-springerle-mold/', via:'Fante’s Kitchen Shop', price:44.99,
   specs:['Presses a stag into each cookie','Works for shortbread and gingerbread too'], flags:[], rating:'',
   imgs:[BC('s-26nrzetehj/products/4223/images/9328/615343__50829.1673975271.1280.1280.jpg')]},
- {id:'scale', sec:'oven', rank:3, brand:'Escali', name:'Primo Digital Kitchen Scale', short:'Baker’s scale',
-  variant:'White · weighs to 11 lb in 1 g steps',
-  url:'https://www.walmart.com/ip/39349331', via:'Walmart', price:25,
-  specs:['Two buttons','Grams and ounces'], flags:[], rating:'',
-  imgs:[WM('seo/Escali-Primo-Digital-Food-Scale-Multi-Functional-Kitchen-Scale-Baking-Scale-Precise-Weight-Measuring-Portion-Control-8-5-x-6-x-1-5-inches-White_0e3323ef-a201-4512-9174-90b3271b1056.57deb61fd1975d37d49b3e75a1099f6d.jpeg')]},
- {id:'banneton', sec:'oven', rank:4, brand:'Breadtopia', name:'Banneton, Round', short:'Bread proofing basket',
-  variant:'Coiled cane basket for a round loaf',
-  url:'https://breadtopia.com/store/breadtopia-banneton-round/', via:'Breadtopia', price:19,
-  sup:'The lame is a razor blade',
-  specs:['Leaves a spiral of flour on the crust'], flags:['No single kit under $75 had basket and blade together'], rating:'',
-  also:{label:'Add a bread lame · $17.99', url:'https://shop.kingarthurbaking.com/items/two-in-one-bread-lame'},
-  imgs:['https://breadtopia.com/wp-content/uploads/2021/10/BT-1227-01.jpg', BC('s-ihwnd7z21q/products/1207/images/4702/212671_TwoInOneBreadLame_1__92732.1724079458.1280.1280.jpg')]},
- {id:'redwall', sec:'oven', rank:5, brand:'Brian Jacques', name:'The Redwall Cookbook', short:'The Redwall Cookbook',
+ {id:'lame', sec:'oven', rank:3, brand:'King Arthur Baking', name:'Two-in-One Bread Lame', short:'Bread lame',
+  variant:'A handle that holds a razor blade for scoring loaves',
+  url:'https://shop.kingarthurbaking.com/items/two-in-one-bread-lame', via:'King Arthur Baking', price:17.99,
+  sup:'It’s a razor blade',
+  specs:['Holds the blade straight or curved','Works with the banneton already in the house'], flags:[], rating:'',
+  imgs:[BC('s-ihwnd7z21q/products/1207/images/4702/212671_TwoInOneBreadLame_1__92732.1724079458.1280.1280.jpg')]},
+ {id:'redwall', sec:'oven', rank:4, brand:'Brian Jacques', name:'The Redwall Cookbook', short:'The Redwall Cookbook',
   variant:'Paperback · recipes by season', isbn:'9780399237911',
   url:BS('9780399237911'), via:'Bookshop.org', price:23.29,
   specs:['Scones, pies, soups and cordials from the abbey feasts','Written for readers his age'], flags:[], rating:'',
   imgs:[BK('9780399237911')]},
- {id:'dungeon', sec:'oven', rank:6, brand:'Ryoko Kui', name:'Delicious in Dungeon, Vol. 1', short:'Delicious in Dungeon 1',
+ {id:'dungeon', sec:'oven', rank:5, brand:'Ryoko Kui', name:'Delicious in Dungeon, Vol. 1', short:'Delicious in Dungeon 1',
   variant:'Manga paperback', isbn:'9780316471855',
   url:BS('9780316471855'), via:'Bookshop.org', price:13.98, age:'Publisher: Teen',
   specs:['A dungeon crawl told as a cookbook'], flags:['Rated Teen: monsters get butchered and eaten, played for laughs'], rating:'',
@@ -407,6 +397,7 @@ const ITEMS = [
 
 // Checked and left out, each with its reason.
 const CUT = [
+ {name:'Square pie iron, kitchen scale, proofing basket', why:'Already in the house, so they came off after the first pass'},
  {name:'Hawk walk (falconry)', why:'The best idea we couldn’t afford: $125 to $150 a person, 90 minutes away; the nearer outfit in Massachusetts closed', url:'https://www.falconryexcursions.com/services'},
  {name:'Blacksmithing class', why:'Guilford Art Center’s forge starts at 13; the Rhode Island museum lesson is $125', url:'https://www.southcountymuseum.org/blacksmith'},
  {name:'Film-with-orchestra concert', why:'No Lord of the Rings or Zelda concert is scheduled within range through mid-2027'},

@@ -40,7 +40,7 @@
   },
   "woods": {
    "title": "Real tools, his size",
-   "intro": "Blades and fire are allowed with a grown-up nearby, so these are working tools made small enough for him. The pie iron is here because it’s baking over a campfire."
+   "intro": "Blades and fire are allowed with a grown-up nearby, so these are working tools made small enough for him."
   },
   "warm": {
    "title": "Under a blanket",
@@ -106,11 +106,10 @@
   "laidback": "Girls camp in winter, cook noodles and look at Mount Fuji, and not much else happens. That’s most of what he wants from a weekend in the woods.",
   "opinel": "Whittling a stick is the first thing anyone does in the woods with a knife, and this one is sharp enough to take long curls off it. The round end keeps it a ten-year-old’s knife.",
   "hammock": "Reading in the woods with his feet off the ground is about where being cozy and being outside overlap. Practice the first hang in the yard.",
-  "saw": "A Japanese saw cuts as he pulls, which is easier than pushing a blade straight when you aren’t strong yet. Firewood for the pie iron comes from here.",
+  "saw": "A Japanese saw cuts as he pulls, which is easier than pushing a blade straight when you aren’t strong yet. Firewood for the pie iron he already has comes from here.",
   "firesteel": "Sparks instead of a match make a fire take ten minutes, and he’ll tell everyone about those ten minutes.",
   "lantern": "For reading in a tent or walking back from the fire. It’s a flame he carries, so the grown-up rule comes along with it.",
   "microscope": "Moss, bark and the underside of a leaf look like another country at this magnification. It goes in a jacket pocket on every walk.",
-  "pieiron": "Baking without an oven. Cherry pie filling between buttered bread, a few minutes in the coals, and he learns exactly how long a few minutes is.",
   "kuksa": "The Nordic camp cup, carved from one piece, that hangs off a pack and gets filled with hot chocolate at the top of a hill.",
   "compass": "The compass the orienteering courses below assume he’ll have. Learning to take a bearing takes one afternoon, and he keeps it.",
   "woobie": "Plenty of soldiers keep theirs long after they leave the army. It’s light enough to drag from the couch to the hammock without anyone noticing it’s gone.",
@@ -120,8 +119,6 @@
   "feuerhand": "A hurricane lantern that burns all evening on the porch and makes a dark yard look like a story. He trims the wick and fills it with a grown-up there.",
   "taiyaki": "Taiyaki is the fish-shaped cake every anime character buys at a festival. Red bean paste is the classic filling, and chocolate is the likely one.",
   "springerle": "Springerle are German Christmas cookies pressed from carved molds like this one. The dough dries overnight before it bakes, so the cookies teach patience one stag at a time.",
-  "scale": "Bakers weigh flour because a cup of it varies, and good recipes give grams. It also settles who got the bigger half.",
-  "banneton": "Scoring is paper-cutting in dough: one quick slash with the blade, and the crust opens where he chose. The basket is the rest of a round loaf.",
   "redwall": "The Redwall books spend pages on feasts, and here they are as recipes he can make. He doesn’t need to have read the series, though he may start it after.",
   "dungeon": "Adventurers who run out of money cook the monsters they fight, with diagrams. For a boy who likes dungeons and baking, the overlap is complete.",
   "subbuteo": "British kids played this on bedroom floors for generations. It’s soccer in January, with the living room rug as the field.",
@@ -138,7 +135,8 @@
   "orienteering": "A walk in the woods where he leads, because he holds the map. Start with the shortest beginner course and bring the compass from the woods section.",
   "baking-class": "King Arthur’s own teachers on his own kitchen counter, paused whenever the dough needs it. A snow day is the obvious time.",
   "sheep": "Watching a whole fleece come off a sheep in one piece is something a ten-year-old describes for a week. The spinning wheels show where a sweater starts.",
-  "oceanophony": "A chance to watch someone play his instrument at the highest level, in a hall built for it. An hour is about right for a ten-year-old in a good seat."
+  "oceanophony": "A chance to watch someone play his instrument at the highest level, in a hall built for it. An hour is about right for a ten-year-old in a good seat.",
+  "lame": "Scoring is paper-cutting in dough: one quick slash with the blade, and the crust opens where he chose. The basket and the scale are already in the kitchen."
  },
  "footer": "A personal list, with no affiliate links and no paid placements. Every listing was checked on November 27, 2026."
 }

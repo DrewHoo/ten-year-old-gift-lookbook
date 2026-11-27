@@ -13,7 +13,11 @@ const BL = p => `https://cld-assets.dick-blick.com/image/upload/f_auto/q_auto/${
 const BC = p => `https://cdn11.bigcommerce.com/${p}`;
 const BS = id => `https://bookshop.org/book/${id}`;
 
-const TOP = ['musicbox30','suminagashi','opinel'];
+// He read the page and picked these three when told he could have only three.
+const TOP = ['whistle','opinel','sword'];
+// The cards he marked as ones he particularly wants.
+const FAV = ['whistle','melodica','fuse','bookbinding','fellowship','lockpick','earthsea','handybook','opinel',
+  'firesteel','molinillo','necklight','redwall','dungeon','footbag','sword','bow','baking-class'];
 
 // sec: sound | paper | table | books | woods | warm | oven | feet | foam | do
 // age = the maker's or publisher's age label · sup = where a grown-up needs to be nearby

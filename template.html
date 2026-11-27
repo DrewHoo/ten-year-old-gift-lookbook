@@ -98,6 +98,11 @@ section.dark .sec-head .count{color:var(--tape)}
 .card{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);display:flex;flex-direction:column;position:relative}
 .card.sel{outline:3px solid var(--blue);outline-offset:-1px}
 .card[hidden]{display:none}
+.fav{position:absolute;top:10px;right:10px;z-index:2;background:var(--tape);color:var(--ink);font:600 12.5px "IBM Plex Mono",monospace;padding:2px 8px;border:1.5px solid var(--ink)}
+.card.isfav{box-shadow:0 0 0 3px var(--tape)}
+.favline{font-size:15px;margin:18px 0 0;max-width:760px}
+.fchip.favchip{border-color:var(--ink);background:var(--tape-soft)}
+.fchip.favchip[aria-pressed="true"]{background:var(--tape);color:var(--ink)}
 .rank{position:absolute;top:10px;left:10px;z-index:2;background:var(--ink);color:var(--paper);font:600 13px "IBM Plex Mono",monospace;padding:2px 8px}
 .media{background:#fff;border-bottom:1.5px solid var(--ink)}
 .main{aspect-ratio:4/3;width:100%;object-fit:contain;cursor:zoom-in;background:#fff}
@@ -168,7 +173,8 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
       <div class="box"><h3 id="box2h"></h3><p id="box2"></p></div>
     </div>
     <p class="legend" id="legend"></p>
-    <div class="filters" id="filters" role="group" aria-label="Filter by price"><span class="lab">Price</span></div>
+    <p class="favline" id="favLine"></p>
+    <div class="filters" id="filters" role="group" aria-label="Filter the cards"><span class="lab">Show</span></div>
   </div>
 </header>
 
@@ -225,8 +231,10 @@ function card(it){
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
     : `<div class="noimg">${it.art==='reel'?REEL:''}<span>${esc(it.tile||it.name)}</span></div>`;
-  return `<article class="card" data-id="${it.id}" data-price="${it.price??''}">
+  const fav = FAV.includes(it.id);
+  return `<article class="card${fav?' isfav':''}" data-id="${it.id}" data-price="${it.price??''}" data-fav="${fav?1:''}">
     <span class="rank">#${it.rank}</span>
+    ${fav?`<span class="fav">★ ${esc(COPY.fav_badge||'On his list')}</span>`:''}
     <div class="media">${media}</div>
     <div class="body">
       <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
@@ -253,6 +261,7 @@ function render(){
   $('#box1h').textContent = COPY.box1h; $('#box1').textContent = COPY.box1;
   $('#box2h').textContent = COPY.box2h; $('#box2').textContent = COPY.box2;
   $('#legend').textContent = COPY.legend;
+  $('#favLine').textContent = COPY.fav_line||'';
   $('#footer').textContent = COPY.footer;
 
   const S = COPY.sections||{};
@@ -262,7 +271,7 @@ function render(){
       <div class="sec-head"><h2>${esc(S[sec]?.title)}</h2><span class="count" data-count="${sec}"></span></div>
       <p class="intro">${esc(S[sec]?.intro)}</p>
       <div class="grid">${items.map(card).join('')}</div>
-      <p class="empty" hidden>Nothing in this price range here.</p>
+      <p class="empty" hidden>Nothing here matches that filter.</p>
     </div></section>`;
   }).join('') + `<section id="cut"><div class="wrap">
       <div class="sec-head"><h2>${esc(S.cut?.title)}</h2><span class="count">${CUT.length} checked</span></div>
@@ -281,18 +290,18 @@ function render(){
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l,f])=>{
     const n = ITEMS.filter(i=>k==='all'||(i.price!=null&&f(i.price))).length;
     return n ? `<button class="fchip" type="button" data-tier="${k}" aria-pressed="${k==='all'}">${l} · ${n}</button>` : '';
-  }).join(''));
+  }).join('') + `<button class="fchip favchip" type="button" data-tier="fav" aria-pressed="false">★ ${esc(COPY.fav_filter||'His picks')} · ${ITEMS.filter(i=>FAV.includes(i.id)).length}</button>`);
 }
 
 /* price filter */
 function applyTier(k){
-  const f = TIERS.find(t=>t[0]===k)[2];
+  const f = k==='fav' ? null : TIERS.find(t=>t[0]===k)[2];
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tier===k));
   SECS.forEach(sec=>{
     const s = document.getElementById(sec); let n = 0;
     s.querySelectorAll('.card').forEach(c=>{
       const p = c.dataset.price===''?null:+c.dataset.price;
-      const show = k==='all' || (p!=null && f(p)); c.hidden = !show; if (show) n++;
+      const show = k==='all' || (k==='fav' ? c.dataset.fav==='1' : (p!=null && f(p))); c.hidden = !show; if (show) n++;
     });
     $('[data-count]',s).textContent = n + (n===1?' pick':' picks');
     $('.empty',s).hidden = n>0;

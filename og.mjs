@@ -11,7 +11,7 @@ const words = copy.h1.split(' '); const lines = []; let cur = '';
 for (const w of words) { if ((cur + ' ' + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
 lines.push(cur.trim());
 
-const secs = ['sound','paper','table','books','woods','warm','oven','feet','foam','do'].map(k => copy.sections[k].title);
+const secs = ['sound','paper','table','bricks','books','woods','warm','oven','sweets','feet','foam','do'].map(k => copy.sections[k].title);
 const AMBER = '#e9b949', INK = '#1c241d', PAPER = '#f4efe1', MUTED = '#5f6657', GREEN = '#1f3327';
 
 // a music-box strip: ruled paper with a tune punched into it
@@ -31,7 +31,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <text x="60" y="92" font-family="Helvetica, Arial" font-size="22" letter-spacing="3" fill="${MUTED}">A SHOPPING LOOKBOOK</text>
   ${lines.map((l, i) => `<rect x="52" y="${176 + i * 84}" width="${Math.min(700, l.length * 37 + 20)}" height="30" fill="${AMBER}"/>
   <text x="60" y="${200 + i * 84}" font-family="Georgia, serif" font-weight="bold" font-size="70" fill="${INK}">${esc(l)}</text>`).join('')}
-  <text x="60" y="${226 + lines.length * 84}" font-family="Helvetica, Arial" font-size="27" fill="${INK}">Gifts for a ten-year-old, each under $75</text>
+  <text x="60" y="${226 + lines.length * 84}" font-family="Helvetica, Arial" font-size="27" fill="${INK}">Gifts for a ten-year-old, nearly all under $75</text>
   ${secs.map((s, i) => `<text x="${60 + (i % 4) * 280}" y="${498 + Math.floor(i / 4) * 30}" font-family="Menlo, monospace" font-size="19" fill="${MUTED}">${esc(s)}</text>`).join('')}
   <text x="60" y="600" font-family="Helvetica, Arial" font-size="22" fill="${MUTED}">drewhoover.com/ten-year-old-gift-lookbook</text>
 </svg>`;

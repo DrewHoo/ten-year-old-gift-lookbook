@@ -4,6 +4,9 @@
 // (a grown-up nearby); soldering and video games are out. The ideas take his interests as categories, not as a list.
 // Second pass, same day: a pie iron, a kitchen scale and a banneton came off because the house already has them;
 // the bread lame that rode along with the banneton got its own card.
+// Fourth pass, same day: Drew named five more things to find (a history magazine, LEGO, a tabletop foosball game,
+// jelly beans and chocolate, another piece of Nugget play furniture). They add two sections, bricks and sweets.
+// The two Nugget pieces are the only cards over $75; they are flagged and stay because they were asked for by name.
 // Amazon was not checked: its pages bar AI agents, so nothing here comes from it.
 const SH = p => `https://cdn.shopify.com/s/files/${p}`;
 const WM = p => `https://i5.walmartimages.com/${p}`;
@@ -12,6 +15,8 @@ const BN = isbn => SH(`1/0674/5433/7265/files/${isbn}_p0.jpg`);
 const BL = p => `https://cld-assets.dick-blick.com/image/upload/f_auto/q_auto/${p}`;
 const BC = p => `https://cdn11.bigcommerce.com/${p}`;
 const BS = id => `https://bookshop.org/book/${id}`;
+const LG = p => `https://www.lego.com/cdn/cs/set/assets/${p}`;
+const NG = p => SH(`1/0034/1065/7398/files/${p}`);
 
 // He read the page and picked these three when told he could have only three.
 const TOP = ['whistle','opinel','sword'];
@@ -19,7 +24,7 @@ const TOP = ['whistle','opinel','sword'];
 const FAV = ['whistle','melodica','fuse','bookbinding','fellowship','lockpick','earthsea','handybook','opinel',
   'firesteel','molinillo','necklight','redwall','dungeon','footbag','sword','bow','baking-class'];
 
-// sec: sound | paper | table | books | woods | warm | oven | feet | foam | do
+// sec: sound | paper | table | bricks | books | woods | warm | oven | sweets | feet | foam | do
 // age = the maker's or publisher's age label · sup = where a grown-up needs to be nearby
 const ITEMS = [
  // ---------- sound ----------
@@ -160,6 +165,32 @@ const ITEMS = [
   specs:['Take it apart, then put it back','Pocket size, heavy'], flags:[], rating:'',
   imgs:[SH('1/0034/6521/6073/products/12173_0.jpg'), SH('1/0034/6521/6073/products/unig30845.jpg')]},
 
+ // ---------- bricks ----------
+ {id:'sauron', sec:'bricks', rank:1, brand:'LEGO Icons', name:'The Lord of the Rings: Sauron’s Helmet', short:'LEGO Sauron’s Helmet',
+  variant:'Set 11373 · 538 pieces',
+  url:'https://www.lego.com/en-us/product/the-lord-of-the-rings-saurons-helmet-11373', via:'LEGO', price:69.99, age:'LEGO labels it 18+',
+  specs:['Over 13 inches tall on its stand','Comes with a Sauron minifigure holding the Ring','In stock at LEGO'],
+  flags:['The only Lord of the Rings set under $75; the next is $129.99'], rating:'',
+  imgs:[LG('blt3d2826cf026d92b1/blt3741cf2d0a12aa6a-11373_Prod.png'), LG('bltc0ac60af9f0afe3a/blt3741cf2d0a12aa6a-11373_Lifestyle_Cons_02.jpg')]},
+ {id:'legodragon', sec:'bricks', rank:2, brand:'LEGO Creator 3-in-1', name:'Medieval Dragon', short:'LEGO Medieval Dragon',
+  variant:'Set 31161 · 715 pieces',
+  url:'https://www.walmart.com/ip/6929370162', via:'Walmart', price:61.49, age:'Ages 9+',
+  specs:['Rebuilds into a sea serpent or a phoenix','Arrives by Nov 29'],
+  flags:['$59.99 at LEGO, but backordered 60 days there'], rating:'',
+  also:{label:'The listing at LEGO', url:'https://www.lego.com/en-us/product/medieval-dragon-31161'},
+  imgs:[LG('blt7ad1e67d93d41778/31161_Prod_en-gb.png'), LG('blt215bd00071f7885e/31161_Lifestyle_cons_en-gb.jpg')]},
+ {id:'legopiano', sec:'bricks', rank:3, brand:'LEGO Creator 3-in-1', name:'Music Decor Piano with Cat', short:'LEGO piano',
+  variant:'Set 31392 · 485 pieces',
+  url:'https://www.lego.com/en-us/product/music-decor-piano-with-cat-31392', via:'LEGO', price:49.99, age:'Ages 9+',
+  specs:['Rebuilds into a boom box or a record player','In stock at LEGO'], flags:[], rating:'',
+  imgs:[LG('blt93e045e1d58dfe7e/bltb56717c20a5cd496-31392_Prod.png'), LG('blt06597d3442829448/31392_3in1build_reg.jpg')]},
+ {id:'legosoccer', sec:'bricks', rank:4, brand:'LEGO Editions', name:'Kylian Mbappé – Soccer Highlights', short:'LEGO Mbappé',
+  variant:'Set 43013 · 490 pieces',
+  url:'https://www.lego.com/en-us/product/kylian-mbappe-soccer-highlights-43013', via:'LEGO', price:29.99, age:'Ages 10+',
+  specs:['A minifigure mid-goal and a plaque with his stats','About 9.5 inches wide','In stock at LEGO'], flags:[], rating:'',
+  also:{label:'Ronaldo, Vini Jr. and Messi versions', url:'https://www.lego.com/en-us/search?q=soccer+highlights'},
+  imgs:[LG('blt1c2a6585110d3fae/bltf6552fb7f6f1f8af-43013_Prod.png'), LG('bltd46edc27d7a0ea19/bltf6552fb7f6f1f8af-43013_Lifestyle_cons.jpg')]},
+
  // ---------- books ----------
  {id:'clocks', sec:'books', rank:1, brand:'James Thurber', name:'The 13 Clocks', short:'The 13 Clocks',
   variant:'Penguin Classics Deluxe paperback · Marc Simont’s color pictures', isbn:'9780143110149',
@@ -207,6 +238,14 @@ const ITEMS = [
   variant:'Manga paperback', isbn:'9780316517782',
   url:BS('9780316517782'), via:'Bookshop.org', price:12.12, age:'Publisher: Teen',
   specs:['Winter camping, camp cooking, almost no plot'], flags:['Rated Teen; the content is gentle'], rating:'', imgs:[BK('9780316517782')]},
+
+ {id:'honesthistory', sec:'books', rank:12, brand:'Honest History', name:'Honest History Magazine, One-Year Subscription', short:'Honest History magazine',
+  variant:'Four issues a year, one every three months',
+  url:'https://honesthistory.co/pages/holiday-sale-2026', via:'Honest History', price:24.23, age:'Ages 6–12',
+  specs:['Each issue takes one subject: Ireland, Persia, samurai, pirates','A digital edition comes with it','Black Friday price; $71.80 list'],
+  flags:['The plain product page showed $32.31; the sale page showed $24.23','Sold as a renewing subscription'], rating:'',
+  also:{label:'One issue to wrap, $15.25', url:'https://honesthistory.co/products/issue-thirty-four-the-emerald-isle'},
+  imgs:[SH('1/0575/6325/0828/files/AnnualSubscriptionProductPagePhoto1.webp'), SH('1/0575/6325/0828/files/HH_Issue34_WebsitePNG_Cover.webp')]},
 
  // ---------- woods ----------
  {id:'opinel', sec:'woods', rank:1, brand:'Opinel', name:'No.07 My First Opinel Folding Knife', short:'My First Opinel',
@@ -284,6 +323,19 @@ const ITEMS = [
   specs:['About 20 hours on one fill','Sold by Lehman’s on Walmart','Arrives by Dec 2'], flags:['Lamp oil is extra'], rating:'',
   imgs:[WM('seo/Feuerhand-Outdoor-Kerosene-Fuel-Lantern-German-Made-Weather-Resistant-Baby-Special-276-Galvanized-Hurricane-Lamp-Camping-Patio-10-Inches-Unpainted_21756bbf-302d-4e01-a45f-55f4a3bf84ea.97836a9fdc0ce2f51dc75adcd0d41bd0.jpeg')]},
 
+ {id:'bugg', sec:'warm', rank:6, brand:'Nugget', name:'Bugg', short:'Nugget Bugg',
+  variant:'A foam ball that opens into a round floor cushion · five colors',
+  url:'https://nuggetcomfort.com/products/bugg-tidepool', via:'Nugget', price:79, age:'Ages 2+',
+  specs:['Ball: 13.5 inches across, 3.3 pounds','Cushion: 28 inches across, 6 inches tall','Washable cover · free shipping'],
+  flags:['$4 over the $75 line'], rating:'',
+  imgs:[NG('bugg-tidepool_transform.jpg'), NG('bugg-tidepool_context-min1.jpg')]},
+ {id:'chunk', sec:'warm', rank:7, brand:'Nugget', name:'Chunk', short:'Nugget Chunk',
+  variant:'Four foam pieces that stack into an ottoman · Koala gray',
+  url:'https://nuggetcomfort.com/products/chunk-koala', via:'Nugget', price:179.10, age:'Ages 3+',
+  specs:['Builds onto a Nugget couch','$199 before the Black Friday sale','Six colors at this price; the rest are $206.10 and up'],
+  flags:['Well over the $75 line'], rating:'',
+  imgs:[NG('chunk-koala_four_pieces-min.jpg'), NG('chunk-koala_context-min.jpg')]},
+
  // ---------- oven ----------
  {id:'taiyaki', sec:'oven', rank:1, brand:'CookKing', name:'Taiyaki Fish-Shaped Pancake Double Pan', short:'Taiyaki pan',
   variant:'Cast aluminum clamshell · two fish at a time',
@@ -313,6 +365,32 @@ const ITEMS = [
   specs:['A dungeon crawl told as a cookbook'], flags:['Rated Teen: monsters get butchered and eaten, played for laughs'], rating:'',
   imgs:[BK('9780316471855')]},
 
+ // ---------- sweets ----------
+ {id:'taza', sec:'sweets', rank:1, brand:'Taza Chocolate', name:'Mexican-Style Chocolate Sampler', short:'Taza chocolate discs',
+  variant:'Eight 1.35 oz stone-ground discs, eight flavors',
+  url:'https://www.tazachocolate.com/products/sampler', via:'Taza Chocolate', price:28,
+  specs:['Stone ground, so it stays gritty','Organic'],
+  flags:['Coffee, chili and an 85% dark are in the box'], rating:'',
+  also:{label:'Four discs, $15', url:'https://www.tazachocolate.com/products/oaxacan'},
+  imgs:[SH('1/0974/7668/files/Mexican-Style_Chocolate_Sampler.png'), SH('1/0974/7668/files/Mexican_Style_Chocolate_Sampler.jpg')]},
+ {id:'tonys', sec:'sweets', rank:2, brand:'Tony’s Chocolonely', name:'Chocolate Bar Variety Pack, 6 Bars', short:'Tony’s tasting pack',
+  variant:'Six bars, one per flavor · 10.16 oz in all',
+  url:'https://www.walmart.com/ip/903760914', via:'Walmart', price:9.88,
+  specs:['Milk, caramel sea salt, nougat, hazelnut, dark almond and 70% dark','Sold and shipped by Walmart'],
+  flags:['Tony’s own site sells it only through Amazon, which wasn’t checked'], rating:'',
+  imgs:[WM('seo/Tony-s-Chocolonely-Chocolate-Bar-Pack-Candy-Variety-Pack-Individually-Wrapped-6-Bars_784d0e39-bf5d-409b-af44-13e7e9061e77.449c2a3fdf85bb29964b0292b87f254f.png'), WM('asr/9ae069f2-d05d-432a-bbc2-7b92e7b682bb.03362353c6cb5c1545ab8393e590b3fe.jpeg')]},
+ {id:'jellybelly', sec:'sweets', rank:3, brand:'Jelly Belly', name:'Signature 20 Collection Jelly Beans', short:'Jelly Belly, 20 flavors',
+  variant:'1.31 lb stand-up bag · 20 flavors',
+  url:'https://www.walmart.com/ip/17404901802', via:'Walmart', price:9.97,
+  specs:['Sold and shipped by Walmart'],
+  flags:['Jelly Belly’s own store was offline, so its gift boxes couldn’t be checked'], rating:'',
+  imgs:[WM('seo/Jelly-Belly-Signature-20-Collection-Jelly-Beans-1-Stand-Up-Bag-Premium-Jelly-Beans-for-the-Flavor-Aficionado-Assortment-May-Vary-1-31-lb_a1634edb-a82c-4d56-bfef-17cd26492d9e.115ceb0caaa1aa89a8cab028a9e40533.jpeg'), WM('asr/688d717b-cfcc-481b-b62b-ae67d4232896.156b387aa468d825c9fa4fa320c64501.jpeg')]},
+ {id:'beanboozled', sec:'sweets', rank:4, brand:'Jelly Belly', name:'BeanBoozled Naughty or Nice, 7th Edition', short:'BeanBoozled, Christmas box',
+  variant:'1.6 oz box · Christmas edition',
+  url:'https://www.walmart.com/ip/5713761393', via:'Walmart', price:2,
+  specs:['The beans look alike and taste nothing alike','Sold and shipped by Walmart'], flags:[], rating:'',
+  imgs:[WM('seo/Jelly-Belly-BeanBoozled-Christmas-Edition-1-6oz-Box_e1d5a495-a660-4cdd-81c9-4e07cea8679c.f8ccb1199068de18078d579580d8c8fb.jpeg'), WM('asr/4dd0a4a4-1804-4540-bc39-57ad309e1681.fe3d146355a3587dba9d8a6eba7b253c.jpeg')]},
+
  // ---------- feet ----------
  {id:'subbuteo', sec:'feet', rank:1, brand:'Subbuteo', name:'Subbuteo Main Game', short:'Subbuteo',
   variant:'Flick-to-kick table soccer · two teams, goals and a cloth pitch',
@@ -329,6 +407,13 @@ const ITEMS = [
   url:'https://worldfootbag.com/product/dirtbag-footbag/', via:'World Footbag', price:8.99,
   specs:['On sale from $11.99','Goes in a pocket'], flags:[], rating:'',
   imgs:['https://worldfootbag.com/shop/wp-content/uploads/2011/05/DB-Classic-brown-black2.jpg']},
+
+ {id:'foosbots', sec:'feet', rank:4, brand:'Fat Brain Toys', name:'Foosbots Rivals Cup', short:'Foosbots Rivals Cup',
+  variant:'Tabletop soccer with squeeze-to-kick players',
+  url:'https://www.fatbraintoys.com/toy_companies/fat_brain_toy_co/foosbots_rivals_cup.cfm', via:'Fat Brain Toys', price:49.95, age:'Ages 6+',
+  specs:['Squeeze a player and it spins and kicks','A field with barriers and score sliders','Teams: Brazil, USA, Mexico'],
+  flags:['Shipping is $7.99 on orders under $99'], rating:'',
+  imgs:['https://d1jqecz1iy566e.cloudfront.net/extralarge/fa564.jpg', 'https://d1jqecz1iy566e.cloudfront.net/detail/fa564/fa564_1.jpg']},
 
  // ---------- foam and flight ----------
  {id:'sword', sec:'foam', rank:1, brand:'Epic Armoury', name:'RFB Elven Battle LARP Sword', short:'Foam LARP sword',
@@ -402,6 +487,9 @@ const ITEMS = [
 // Checked and left out, each with its reason.
 const CUT = [
  {name:'Square pie iron, kitchen scale, proofing basket', why:'Already in the house, so they came off after the first pass'},
+ {name:'LEGO Ocarina of Time – The Final Battle', why:'The one LEGO set from his game, 1,003 pieces; $129.99, in stock', url:'https://www.lego.com/en-us/product/ocarina-of-time-the-final-battle-77093'},
+ {name:'LEGO Forest Animals: Gray Wolf', why:'A 3-in-1 wolf for $49.99; backordered 60 days at LEGO and not at Walmart', url:'https://www.lego.com/en-us/product/forest-animals-gray-wolf-31393'},
+ {name:'Meiji chocolate mushrooms (Kinoko no Yama)', why:'Biscuit stems with chocolate caps; sold out at both Japanese candy shops we tried'},
  {name:'Hawk walk (falconry)', why:'The best idea we couldn’t afford: $125 to $150 a person, 90 minutes away; the nearer outfit in Massachusetts closed', url:'https://www.falconryexcursions.com/services'},
  {name:'Blacksmithing class', why:'Guilford Art Center’s forge starts at 13; the Rhode Island museum lesson is $125', url:'https://www.southcountymuseum.org/blacksmith'},
  {name:'Film-with-orchestra concert', why:'No Lord of the Rings or Zelda concert is scheduled within range through mid-2027'},

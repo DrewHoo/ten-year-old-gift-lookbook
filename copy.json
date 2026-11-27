@@ -12,8 +12,8 @@
  ],
  "h1": "He punches the tune into paper",
  "kicker_tail": "for a ten-year-old who plays the flute and folds paper",
- "sub": "Gift ideas for a ten-year-old who plays the flute, folds paper and has the use of three Korg volcas. He likes The Lord of the Rings, Lloyd Alexander, The Phantom Tollbooth, Frieren and Ocarina of Time, and he also likes soccer, baking, Nerf, being warm and being in the woods. Drew asked for ideas that weren’t the obvious ones, so there’s no ocarina and no blaster. His rules: under $75 each, blades and fire with a grown-up nearby, no soldering, no video games. He has since read the list and marked what he wants, and his three come first.",
- "meta_description": "Gift ideas under $75 for a 10-year-old who likes fantasy, origami, synths, baking and the woods: a punch-strip music box, marbling ink, a first knife.",
+ "sub": "Gift ideas for a ten-year-old who plays the flute, folds paper and has the use of three Korg volcas. He likes The Lord of the Rings, Lloyd Alexander, The Phantom Tollbooth, Frieren and Ocarina of Time, and he also likes soccer, baking, Nerf, being warm and being in the woods. Drew asked for ideas that weren’t the obvious ones, so there’s no ocarina and no blaster. His rules: under $75 each, blades and fire with a grown-up nearby, no soldering, no video games. He has since read the list and marked what he wants, and his three come first. After that, Drew named a few more things to find: a history magazine, LEGO, jelly beans and chocolate, a foosball game and another piece of Nugget furniture. They went on the page after he’d marked it, so none of them carries his mark.",
+ "meta_description": "Gift ideas mostly under $75 for a 10-year-old who likes fantasy, origami, synths, baking and the woods: a punch-strip music box, marbling ink, a first knife.",
  "picks_h": "The three he picked",
  "picks_why": "Told he could have only three, he picked the whistle, the knife and the sword. The whistle is $16, and most of his flute fingering carries over. The Opinel has a round tip and a real edge, and a grown-up stays nearby. The sword is foam over a fiberglass core, built for sparring. Together they come to about $88, but a duel takes two, and a second sword makes it $139.",
  "fav_badge": "He marked this",
@@ -23,7 +23,7 @@
  "box1": "Drew’s list could have been shopped as written: an ocarina, a Nerf blaster, a soccer ball. Each interest was treated as a category instead and followed one step to the side. The Shire’s theme is a tin whistle tune, and flute fingering carries over, so the instrument here is a $16 whistle. Ocarina of Time’s dungeons are mostly about opening things in the right order, which is also how a Japanese puzzle box works. And the flute, the volca’s step sequencer and the folding all fit in one music box that reads holes in paper.",
  "box2h": "Knives in, soldering out",
  "box2": "Drew allowed blades and fire as long as a grown-up is nearby, so the woods section has real tools at his size instead of toy versions: a round-tip knife, a Japanese pull saw, a fire steel, a candle lantern. Soldering is out, and that took the bat detector and the synth kits with it, because under $75 they all arrive as loose parts. Video games are out too. The best experience anyone found, a hawk landing on his glove, costs $125 or more and sits in the left-out list at the bottom.",
- "legend": "Every card’s listing was opened in a browser on November 27, 2026, and was in stock at the price shown. Amazon wasn’t checked, because its pages bar AI agents. Prices and stock move, so expect some of this to have changed. Two of the things to do have no price on the card: the orienteering courses are free, and the concert hadn’t posted one.",
+ "legend": "Every card’s listing was opened in a browser on November 27, 2026, and was in stock at the price shown. Amazon wasn’t checked, because its pages bar AI agents. Prices and stock move, so expect some of this to have changed. Two of the things to do have no price on the card: the orienteering courses are free, and the concert hadn’t posted one. Two cards, both Nugget furniture, cost more than $75, and each card says so.",
  "sections": {
   "sound": {
    "title": "Breath, keys and paper",
@@ -37,9 +37,13 @@
    "title": "Dungeons on the table",
    "intro": "Ocarina of Time became things that open in order: a box, a lock, a cast-metal puzzle. Frieren’s long walk became Tokaido and Wanderhome, and The Lord of the Rings became one game everyone wins together and one where he draws the map."
   },
+  "bricks": {
+   "title": "LEGO under $75",
+   "intro": "Drew asked for LEGO at a reasonable price, which turned out to be the hard part. Most of what LEGO makes from his interests is priced for grown-ups, with the Ocarina of Time set at $129.99 and the Lord of the Rings sets running to $649.99, so these are the four under $75 that touch something he likes. Two of them are 3-in-1 sets that rebuild into something else."
+  },
   "books": {
    "title": "Next door to Prydain",
-   "intro": "None of these is more Tolkien or more Prydain. They’re the neighbors: Thurber and Rushdie for the wordplay, Le Guin and Cooper for old magic, Jansson for winter, Miyazaki and Witch Hat Atelier for the Frieren pace, and two for the woods."
+   "intro": "None of these is more Tolkien or more Prydain. They’re the neighbors: Thurber and Rushdie for the wordplay, Le Guin and Cooper for old magic, Jansson for winter, Miyazaki and Witch Hat Atelier for the Frieren pace, and two for the woods. The magazine is real history, and it’s here because Drew asked for it."
   },
   "woods": {
    "title": "Real tools, his size",
@@ -47,15 +51,19 @@
   },
   "warm": {
    "title": "Under a blanket",
-   "intro": "Cozy, taken literally: something to wrap up in, something to read by, something hot to drink. Two of these are open flames, which the rules allow."
+   "intro": "Cozy, taken literally: something to wrap up in, something to read by, something hot to drink. Two of these are open flames, which the rules allow. The two Nugget pieces are the only cards on the page over $75, and they’re here because Drew asked for them."
   },
   "oven": {
    "title": "Fish, stags and bread",
    "intro": "Baking with a shape or a trick to it. The pan makes the fish cake from every anime festival, the mold presses a stag into the dough, and scoring bread turns out to be paper-cutting in dough."
   },
+  "sweets": {
+   "title": "Beans and chocolate",
+   "intro": "Drew asked for jelly beans and chocolate. Jelly Belly’s own store was offline the day these were checked, so the beans are the two kinds Walmart itself had in stock."
+  },
   "feet": {
    "title": "Soccer, small",
-   "intro": "This section is short on purpose. A soccer ball is easy to buy without a guide, so these three work on touch without a match: soccer on a table, a ball that stays down indoors, a footbag."
+   "intro": "This section is short on purpose. A soccer ball is easy to buy without a guide, so these four work on touch without a match: two kinds of soccer on a table, a ball that stays down indoors, a footbag."
   },
   "foam": {
    "title": "Things that fly",
@@ -139,7 +147,19 @@
   "baking-class": "King Arthur’s own teachers on his own kitchen counter, paused whenever the dough needs it. A snow day is the obvious time.",
   "sheep": "Watching a whole fleece come off a sheep in one piece is something a ten-year-old describes for a week. The spinning wheels show where a sweater starts.",
   "oceanophony": "A chance to watch someone play his instrument at the highest level, in a hall built for it. An hour is about right for a ten-year-old in a good seat.",
-  "lame": "Scoring is paper-cutting in dough: one quick slash with the blade, and the crust opens where he chose. The basket and the scale are already in the kitchen."
+  "lame": "Scoring is paper-cutting in dough: one quick slash with the blade, and the crust opens where he chose. The basket and the scale are already in the kitchen.",
+  "sauron": "Every other Lord of the Rings set LEGO makes costs $129.99 to $649.99. This one is a helmet on a stand for his shelf, and the Sauron minifigure that comes with it holds the Ring.",
+  "legodragon": "Earthsea has dragons, and so does this box. Once the dragon has had its turn on the shelf, the same bricks come apart and go back together as a sea serpent or a phoenix.",
+  "legopiano": "LEGO makes no flute, so a piano is as near as the bricks get to what he plays. Taken apart, it rebuilds as a boom box or a record player.",
+  "legosoccer": "Mbappé in a scoring pose, above a plaque with his signature and stats. The same set comes with Ronaldo, Vini Jr. or Messi instead, so buy whichever player he follows.",
+  "honesthistory": "Every three months an issue arrives with his name on it, each one on a single subject, from Vikings to samurai. One issue on its own costs $15.25 and can be wrapped for under the tree.",
+  "foosbots": "Drew asked for a foosball game, and this one lays out anywhere, the kitchen table or the rug. He squeezes a player and it spins and kicks, and the teams are Brazil, USA and Mexico.",
+  "bugg": "Nugget sells it as a ball for kids from age 2. Opened out it’s a round floor cushion, and that’s the half he’ll use, for reading on the floor. It runs $4 over the limit.",
+  "chunk": "Four foam pieces that stack into an ottoman, or come apart and build onto the Nugget couch already in the house. Even on Black Friday sale it costs more than twice the limit.",
+  "taza": "Stone-ground and a little gritty, the same style of chocolate that gets whisked into hot chocolate with the molinillo he marked. The eight flavors run from vanilla to guajillo chili.",
+  "tonys": "One bar per flavor makes a tasting flight. He tries a piece of each, from plain milk to 70% dark, and writes down a ranking for everyone else to argue with.",
+  "jellybelly": "Each bean is one flavor, so a kid who bakes can start putting them together, two at a time: tangerine with lemon, very cherry with buttered popcorn.",
+  "beanboozled": "Two beans look the same, one nice and one nasty, and nobody knows which until they bite. A stocking-size box for playing against his siblings or his dad."
  },
  "footer": "A personal list, with no affiliate links and no paid placements. Every listing was checked on November 27, 2026."
 }

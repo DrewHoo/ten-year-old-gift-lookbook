@@ -195,9 +195,9 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
 <script>
 /*DATA*/
 const COPY = /*COPY*/;
-const SECS = ['sound','paper','table','books','woods','warm','oven','feet','foam','do'];
+const SECS = ['sound','paper','table','bricks','books','woods','warm','oven','sweets','feet','foam','do'];
 const DARK = new Set(['sound','woods','warm']);
-const TIERS = [['all','All',()=>true],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35]];
+const TIERS = [['all','All',()=>true],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35&&p<=75],['o75','Over $75',p=>p>75]];
 
 const $ = (s,el=document) => el.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -212,6 +212,7 @@ const disp = (u,w) => u.includes('cdn.shopify.com') ? u+(u.includes('?')?'&':'?'
   : u.includes('images-us.bookshop.org') ? u+'?width='+Math.min(w,600)
   : u.includes('cdn11.bigcommerce.com') && w<300 ? u.replace('1280.1280','220.290').replace('stencil/1280x1280','stencil/220x290')
   : u.includes('target.scene7.com') ? u+'?wid='+w+'&fmt=pjpeg'
+  : u.includes('lego.com/cdn') ? u+'?fit=bounds&format=webply&quality=80&width='+w+'&height='+w
   : u.includes('rei.com/media') ? u+'?size='+(w<300?'200':'784x588') : u;
 
 // a picture reel drawn flat: fourteen windows around a paper disc

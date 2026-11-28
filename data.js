@@ -7,7 +7,7 @@
 // Fourth pass, same day: Drew named five more things to find (a history magazine, LEGO, a tabletop foosball game,
 // jelly beans and chocolate, another piece of Nugget play furniture). They add two sections, bricks and sweets.
 // The two Nugget pieces are the only cards over $75; they are flagged and stay because they were asked for by name.
-// Fifth pass, same day: three cards came off and the ranks closed up.
+// Seventh pass, Nov 28: cards in BOUGHT are already bought, and the page stamps them so nobody buys one twice.
 // Amazon was not checked: its pages bar AI agents, so nothing here comes from it.
 const SH = p => `https://cdn.shopify.com/s/files/${p}`;
 const WM = p => `https://i5.walmartimages.com/${p}`;
@@ -20,8 +20,10 @@ const LG = p => `https://www.lego.com/cdn/cs/set/assets/${p}`;
 const NG = p => SH(`1/0034/1065/7398/files/${p}`);
 
 // The cards he marked as ones he particularly wants.
-const FAV = ['whistle','melodica','fuse','bookbinding','fellowship','lockpick','earthsea','handybook',
-  'molinillo','redwall','dungeon','footbag','sword','bow','baking-class'];
+const FAV = ['whistle','melodica','fuse','bookbinding','fellowship','lockpick','earthsea','handybook','opinel',
+  'firesteel','molinillo','necklight','redwall','dungeon','footbag','sword','bow','baking-class'];
+// Already bought: the page stamps these and leaves them out of the ★ and price filters.
+const BOUGHT = ['opinel','firesteel','necklight','footbag','molinillo','earthsea','handybook','sword'];
 
 // sec: sound | paper | table | bricks | books | woods | warm | oven | sweets | feet | foam | do
 // age = the maker's or publisher's age label · sup = where a grown-up needs to be nearby
@@ -247,35 +249,48 @@ const ITEMS = [
   imgs:[SH('1/0575/6325/0828/files/AnnualSubscriptionProductPagePhoto1.webp'), SH('1/0575/6325/0828/files/HH_Issue34_WebsitePNG_Cover.webp')]},
 
  // ---------- woods ----------
- {id:'hammock', sec:'woods', rank:1, brand:'ENO', name:'TravelNest Hammock + Straps Combo', short:'Hammock with straps',
+ {id:'opinel', sec:'woods', rank:1, brand:'Opinel', name:'No.07 My First Opinel Folding Knife', short:'My First Opinel',
+  variant:'Round tip · locking collar · beech or three colors',
+  url:'https://www.opinel-usa.com/products/no7-opinel-junior-my-first-opinel', via:'Opinel USA', price:21,
+  sup:'A grown-up nearby, every time',
+  specs:['Rounded tip, real edge','Blade locks open and closed'], flags:[], rating:'',
+  also:{label:'With belt sheath · $40', url:'https://www.opinel-usa.com/products/no-07-my-first-opinel-with-sheath'},
+  imgs:[SH('1/0287/6884/products/No_07-My-First-Opinel-Folding-Knife-Kids.jpg'), SH('1/0287/6884/files/No_07-My-First-Opinel-Folding-Knife-Kids-2.jpg')]},
+ {id:'hammock', sec:'woods', rank:2, brand:'ENO', name:'TravelNest Hammock + Straps Combo', short:'Hammock with straps',
   variant:'Hammock and tree straps in one bag',
   url:'https://www.rei.com/product/217440/eno-travelnest-hammock', via:'REI', price:54.95,
   specs:['Straps included','Hangs between two trees in a few minutes'], flags:[], rating:'',
   imgs:[SH('1/0334/5730/7785/files/eagles-nest-outfitters-inc-hammock-canyon-travelnest-hammock-straps-combo-1261723444.jpg')]},
- {id:'saw', sec:'woods', rank:2, brand:'Silky', name:'PocketBoy 130 Folding Saw, Large Teeth', short:'Silky folding saw',
+ {id:'saw', sec:'woods', rank:3, brand:'Silky', name:'PocketBoy 130 Folding Saw, Large Teeth', short:'Silky folding saw',
   variant:'130 mm Japanese pull saw · carry case',
   url:'https://gemplers.com/products/silky-pocketboy-130-saw-with-large-tooth-blade', via:'Gemplers', price:56.99,
   sup:'A grown-up nearby; the teeth are very sharp',
   specs:['Cuts on the pull stroke','Locks open'], flags:[], rating:'',
   imgs:[SH('1/0073/1797/9225/files/197948.jpg')]},
- {id:'lantern', sec:'woods', rank:3, brand:'UCO', name:'Original Candle Lantern', short:'Candle lantern',
+ {id:'firesteel', sec:'woods', rank:4, brand:'Light My Fire', name:'Swedish FireSteel Army 2in1', short:'Fire steel',
+  variant:'Ferro rod, striker and whistle',
+  url:'https://lightmyfire.com/products/swedish-firesteel-army-2in1', via:'Light My Fire', price:23,
+  sup:'A grown-up at the fire',
+  specs:['Throws sparks when wet','Rated for 12,000 strikes'], flags:['A Swedish maker’s store: check the delivery date at checkout'], rating:'',
+  imgs:[SH('1/1013/6810/3253/files/2111010310-SwedishFireSteel-army-rustyorange.jpg'), SH('1/1013/6810/3253/files/SwedishFireSteel-army-InUse-2-1.jpg')]},
+ {id:'lantern', sec:'woods', rank:5, brand:'UCO', name:'Original Candle Lantern', short:'Candle lantern',
   variant:'Painted aluminum, raw aluminum or brass',
   url:'https://ucogear.com/products/original-candle-lantern-painted-classic-series', via:'UCO', price:35.99,
   sup:'Open flame',
   specs:['One candle burns about nine hours','Glass chimney slides shut for packing'], flags:[], rating:'',
   also:{label:'Kit with spare candles · $49.99', url:'https://ucogear.com/products/candle-lantern-kit'},
   imgs:[SH('1/0714/5360/6209/files/UCO_Original_Candle_Lantern_with_emergency_candle_for_camping_gear_and_prepping_Volcano_Red_Candle_Lantern.jpg')]},
- {id:'microscope', sec:'woods', rank:4, brand:'Carson', name:'MicroBrite Plus 60x–120x Pocket Microscope', short:'Pocket microscope',
+ {id:'microscope', sec:'woods', rank:6, brand:'Carson', name:'MicroBrite Plus 60x–120x Pocket Microscope', short:'Pocket microscope',
   variant:'LED lit · 60x to 120x',
   url:'https://www.walmart.com/ip/40039119', via:'Walmart', price:14.99,
   specs:['Set it right on a leaf or a log','Arrives by Nov 29'], flags:[], rating:'',
   imgs:[WM('seo/Carson-MicroBrite-Plus-60x-120x-LED-Lighted-Pocket-Microscope-Portable-Handheld-Microscope-Adults-Mini-Microscope-Student-Science-Lab-STEM-Educationa_2b0cc8c0-8dd6-44f0-814b-67187a5b9483.5a542b890220c3a0b8bfb99251c89e5a.jpeg')]},
- {id:'kuksa', sec:'woods', rank:5, brand:'Überleben', name:'Dursten Lore 12 oz Kuksa', short:'Wooden kuksa cup',
+ {id:'kuksa', sec:'woods', rank:7, brand:'Überleben', name:'Dursten Lore 12 oz Kuksa', short:'Wooden kuksa cup',
   variant:'Carved hardwood cup with a lanyard',
   url:'https://www.northriveroutdoors.com/products/uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-1', via:'North River Outdoors', price:32,
   specs:['12 oz','Hand wash only'], flags:['Hardwood, not the Lapland birch original (that one was sold out)'], rating:'',
   imgs:[SH('1/1641/2457/files/uberleben-uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-41987359244500.jpg'), SH('1/1641/2457/files/uberleben-uberleben-dursten-lore-12oz-kuksa-handcrafted-traditional-wooden-cup-41987359768788.jpg')]},
- {id:'compass', sec:'woods', rank:6, brand:'Suunto', name:'A-10 NH Compass', short:'Suunto A-10 compass',
+ {id:'compass', sec:'woods', rank:8, brand:'Suunto', name:'A-10 NH Compass', short:'Suunto A-10 compass',
   variant:'Baseplate compass for map work',
   url:'https://www.rei.com/product/890929/suunto-a-10-nh-compass', via:'REI', price:28,
   specs:['The standard beginner’s orienteering compass','Pairs with the free courses under “To do”'], flags:[], rating:'',
@@ -297,20 +312,25 @@ const ITEMS = [
   url:'https://lamonarcabakery.com/products/mexican-chocolate-molinillo-set', via:'La Monarca Bakery', price:14.99,
   specs:['He spins the whisk between his palms'], flags:['Shipping is about $7'], rating:'',
   imgs:[SH('1/0080/5666/8196/files/chocolate-pouch-molinillo-Giftbox-overhead-DEC2023.jpg'), SH('1/0080/5666/8196/files/mexican-hot-chocolate_cd425d66-7994-407c-816b-d0e80933c1d3.jpg')]},
- {id:'feuerhand', sec:'warm', rank:4, brand:'Feuerhand', name:'Baby Special 276 Hurricane Lantern', short:'Feuerhand lantern',
+ {id:'necklight', sec:'warm', rank:4, brand:'Glocusent', name:'LED Neck Book Light', short:'Neck reading light',
+  variant:'Rechargeable · three light colors · six brightness levels',
+  url:'https://www.walmart.com/ip/324087397', via:'Walmart', price:18.04,
+  specs:['Hangs around his neck, lights only the page','Arrives by Nov 29'], flags:[], rating:'',
+  imgs:[WM('seo/Glocusent-LED-Neck-Book-Light-Reading-Bed-Rechargeable-Around-Neck-Reading-Light-3-Amber-Colors-6-Brightness-Dimmable-Bendable-Arms-Long-Lasting-Batt_79eb9eeb-ed74-46c6-81fd-9bcdff17ca4f.36f6f45dea0667b8e930af81c149ed21.jpeg')]},
+ {id:'feuerhand', sec:'warm', rank:5, brand:'Feuerhand', name:'Baby Special 276 Hurricane Lantern', short:'Feuerhand lantern',
   variant:'Galvanized steel · made in Germany',
   url:'https://www.walmart.com/ip/15181208023', via:'Walmart', price:56.98,
   sup:'Open flame and lamp oil: a grown-up’s lantern he tends',
   specs:['About 20 hours on one fill','Sold by Lehman’s on Walmart','Arrives by Dec 2'], flags:['Lamp oil is extra'], rating:'',
   imgs:[WM('seo/Feuerhand-Outdoor-Kerosene-Fuel-Lantern-German-Made-Weather-Resistant-Baby-Special-276-Galvanized-Hurricane-Lamp-Camping-Patio-10-Inches-Unpainted_21756bbf-302d-4e01-a45f-55f4a3bf84ea.97836a9fdc0ce2f51dc75adcd0d41bd0.jpeg')]},
 
- {id:'bugg', sec:'warm', rank:5, brand:'Nugget', name:'Bugg', short:'Nugget Bugg',
+ {id:'bugg', sec:'warm', rank:6, brand:'Nugget', name:'Bugg', short:'Nugget Bugg',
   variant:'A foam ball that opens into a round floor cushion · five colors',
   url:'https://nuggetcomfort.com/products/bugg-tidepool', via:'Nugget', price:79, age:'Ages 2+',
   specs:['Ball: 13.5 inches across, 3.3 pounds','Cushion: 28 inches across, 6 inches tall','Washable cover · free shipping'],
   flags:['$4 over the $75 line'], rating:'',
   imgs:[NG('bugg-tidepool_transform.jpg'), NG('bugg-tidepool_context-min1.jpg')]},
- {id:'chunk', sec:'warm', rank:6, brand:'Nugget', name:'Chunk', short:'Nugget Chunk',
+ {id:'chunk', sec:'warm', rank:7, brand:'Nugget', name:'Chunk', short:'Nugget Chunk',
   variant:'Four foam pieces that stack into an ottoman · Koala gray',
   url:'https://nuggetcomfort.com/products/chunk-koala', via:'Nugget', price:179.10, age:'Ages 3+',
   specs:['Builds onto a Nugget couch','$199 before the Black Friday sale','Six colors at this price; the rest are $206.10 and up'],

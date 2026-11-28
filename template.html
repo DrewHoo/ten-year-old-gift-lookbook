@@ -88,6 +88,13 @@ section.dark .sec-head .count{color:var(--tape)}
 .favline{font-size:15px;margin:18px 0 0;max-width:760px}
 .fchip.favchip{border-color:var(--ink);background:var(--tape-soft)}
 .fchip.favchip[aria-pressed="true"]{background:var(--tape);color:var(--ink)}
+.got{position:absolute;top:10px;right:10px;z-index:2;background:var(--ok-bg);color:#14532d;font:600 12.5px "IBM Plex Mono",monospace;padding:2px 8px;border:1.5px solid #14532d}
+.card.bought{box-shadow:none;background:#f1ede3}
+.card.bought .media{opacity:.6;filter:grayscale(.6)}
+.card.bought .price{text-decoration:line-through;text-decoration-thickness:1.5px}
+.gotnote{flex:1 1 auto;text-align:center;font:600 14px "IBM Plex Mono",monospace;color:#14532d;background:var(--ok-bg);padding:11px 12px;border:1.5px dashed #14532d}
+.fchip.gotchip{border-color:#14532d}
+.fchip.gotchip[aria-pressed="true"]{background:var(--ok-bg);color:#14532d}
 .rank{position:absolute;top:10px;left:10px;z-index:2;background:var(--ink);color:var(--paper);font:600 13px "IBM Plex Mono",monospace;padding:2px 8px}
 .media{background:#fff;border-bottom:1.5px solid var(--ink)}
 .main{aspect-ratio:4/3;width:100%;object-fit:contain;cursor:zoom-in;background:#fff}
@@ -207,10 +214,10 @@ function card(it){
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
     : `<div class="noimg">${it.art==='reel'?REEL:''}<span>${esc(it.tile||it.name)}</span></div>`;
-  const fav = FAV.includes(it.id);
-  return `<article class="card${fav?' isfav':''}" data-id="${it.id}" data-price="${it.price??''}" data-fav="${fav?1:''}">
+  const got = BOUGHT.includes(it.id), fav = FAV.includes(it.id) && !got;
+  return `<article class="card${fav?' isfav':''}${got?' bought':''}" data-id="${it.id}" data-price="${it.price??''}" data-fav="${fav?1:''}" data-got="${got?1:''}">
     <span class="rank">#${it.rank}</span>
-    ${fav?`<span class="fav">★ ${esc(COPY.fav_badge||'On his list')}</span>`:''}
+    ${got?`<span class="got">✓ ${esc(COPY.got_badge)}</span>`:fav?`<span class="fav">★ ${esc(COPY.fav_badge||'On his list')}</span>`:''}
     <div class="media">${media}</div>
     <div class="body">
       <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
@@ -219,10 +226,10 @@ function card(it){
       <div class="chips">${chips}</div>
       <p class="note">${esc((COPY.notes||{})[it.id]||'')}</p>
       ${it.rating?`<div class="rating">${esc(it.rating)}</div>`:''}
-      <div class="actions">
+      <div class="actions">${got?`<span class="gotnote">${esc(COPY.got_note)}</span>`:`
         <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>
         ${it.also?`<a class="buy alt" href="${it.also.url}" target="_blank" rel="noopener">${esc(it.also.label)} ↗</a>`:''}
-        ${it.price!=null?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
+        ${it.price!=null?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}`}
       </div>
     </div>
   </article>`;
@@ -256,20 +263,22 @@ function render(){
   const by = id => ITEMS.find(i=>i.id===id);
 
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l,f])=>{
-    const n = ITEMS.filter(i=>k==='all'||(i.price!=null&&f(i.price))).length;
+    const n = ITEMS.filter(i=>k==='all'||(!BOUGHT.includes(i.id)&&i.price!=null&&f(i.price))).length;
     return n ? `<button class="fchip" type="button" data-tier="${k}" aria-pressed="${k==='all'}">${l} · ${n}</button>` : '';
-  }).join('') + `<button class="fchip favchip" type="button" data-tier="fav" aria-pressed="false">★ ${esc(COPY.fav_filter||'His picks')} · ${ITEMS.filter(i=>FAV.includes(i.id)).length}</button>`);
+  }).join('') + `<button class="fchip favchip" type="button" data-tier="fav" aria-pressed="false">★ ${esc(COPY.fav_filter||'His picks')} · ${ITEMS.filter(i=>FAV.includes(i.id)&&!BOUGHT.includes(i.id)).length}</button>`
+    + `<button class="fchip gotchip" type="button" data-tier="got" aria-pressed="false">✓ ${esc(COPY.got_filter)} · ${BOUGHT.length}</button>`);
 }
 
 /* price filter */
 function applyTier(k){
-  const f = k==='fav' ? null : TIERS.find(t=>t[0]===k)[2];
+  const f = (k==='fav'||k==='got') ? null : TIERS.find(t=>t[0]===k)[2];
   document.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tier===k));
   SECS.forEach(sec=>{
     const s = document.getElementById(sec); let n = 0;
     s.querySelectorAll('.card').forEach(c=>{
       const p = c.dataset.price===''?null:+c.dataset.price;
-      const show = k==='all' || (k==='fav' ? c.dataset.fav==='1' : (p!=null && f(p))); c.hidden = !show; if (show) n++;
+      const got = c.dataset.got==='1';
+      const show = k==='all' || (k==='got' ? got : !got && (k==='fav' ? c.dataset.fav==='1' : (p!=null && f(p)))); c.hidden = !show; if (show) n++;
     });
     $('[data-count]',s).textContent = n + (n===1?' pick':' picks');
     $('.empty',s).hidden = n>0;
